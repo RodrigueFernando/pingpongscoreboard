@@ -2,6 +2,7 @@ package br.edu.ifsp.scl.sc3018237.pingpongscoreboard
 
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -17,6 +18,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -29,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import br.edu.ifsp.scl.sc3018237.pingpongscoreboard.ui.theme.PingPongScoreBoardTheme
 import androidx.lifecycle.viewmodel.compose.viewModel
+import br.edu.ifsp.scl.sc3018237.pingpongscoreboard.viewModel.PlacarStateFlowViewModel
 import br.edu.ifsp.scl.sc3018237.pingpongscoreboard.viewModel.PlacarViewModel
 
 
@@ -36,9 +39,10 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
        // enableEdgeToEdge()
+        Log.d("TELA", "A tela foi criada/recriada")
         setContent {
-            val view: PlacarViewModel = viewModel()
-            PingPongScoreBoard(view)
+           // val view: PlacarViewModel = viewModel()
+            PingPongScoreBoard()
 
         }
     }
@@ -46,10 +50,15 @@ class MainActivity : ComponentActivity() {
 
 
 @Composable
-fun PingPongScoreBoard(viewM: PlacarViewModel){
-   // var pontosA by remember { mutableIntStateOf(0) }
-    var pontosB by remember { mutableStateOf(0) }
-    //var view = PlacarViewModel()
+fun PingPongScoreBoard(){
+    //val viewM: PlacarViewModel = viewModel()
+    // var pontosA by remember { mutableIntStateOf(0) }
+    //var pontosB by remember { mutableStateOf(0) }
+
+    val viewStateFlow : PlacarStateFlowViewModel =viewModel()
+    val pontosAflow by viewStateFlow.pontosA.collectAsState()
+    val pontosBflow by viewStateFlow.pontosB.collectAsState()
+
     Column(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
@@ -66,12 +75,14 @@ fun PingPongScoreBoard(viewM: PlacarViewModel){
                 )
                 Text(
                     //text = pontosA.toString(),
-                     text = viewM.pontosA.toString(),
+                    //text = viewM.pontosA.toString(),
+                    text =  pontosAflow.toString(),
                     fontSize = 40.sp
                 )
                 Button(
                      onClick = {
-                         viewM.addPontoA()
+                         //viewM.addPontoA()
+                         viewStateFlow.addPontoA()
                      }
                 ) {
                     Text(
@@ -91,12 +102,14 @@ fun PingPongScoreBoard(viewM: PlacarViewModel){
                     fontSize = 25.sp
                 )
                 Text(
-                    text = viewM.pontosB.toString(),
+                    //text = viewM.pontosB.toString(),
+                    text = pontosBflow.toString(),
                     fontSize = 40.sp
                 )
                 Button(
                     onClick = {
-                        viewM.addPontoB()
+                       // viewM.addPontoB()
+                        viewStateFlow.addPontoB()
                     }
                 ) {
                     Text(
@@ -114,8 +127,9 @@ fun PingPongScoreBoard(viewM: PlacarViewModel){
 
         Button(
             onClick = {
-                viewM.reiniciarPartida()
-                pontosB =0
+                //viewM.reiniciarPartida()
+                viewStateFlow.reiniciarPartida()
+
             }
         ) {
             Text(
@@ -132,7 +146,5 @@ fun PingPongScoreBoard(viewM: PlacarViewModel){
 @Preview(showBackground = true)
 @Composable
 fun PingPongScoreBoardPreview() {
-    PingPongScoreBoard(
-        viewM = PlacarViewModel()
-    )
+    PingPongScoreBoard()
 }
