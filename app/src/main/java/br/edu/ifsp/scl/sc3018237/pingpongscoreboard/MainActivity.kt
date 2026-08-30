@@ -28,23 +28,28 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import br.edu.ifsp.scl.sc3018237.pingpongscoreboard.ui.theme.PingPongScoreBoardTheme
+import androidx.lifecycle.viewmodel.compose.viewModel
+import br.edu.ifsp.scl.sc3018237.pingpongscoreboard.viewModel.PlacarViewModel
+
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
        // enableEdgeToEdge()
         setContent {
-           PingPongScoreBoard()
+            val view: PlacarViewModel = viewModel()
+            PingPongScoreBoard(view)
+
         }
     }
 }
 
 
 @Composable
-fun PingPongScoreBoard(){
-    var pontosA by remember { mutableIntStateOf(0) }
+fun PingPongScoreBoard(viewM: PlacarViewModel){
+   // var pontosA by remember { mutableIntStateOf(0) }
     var pontosB by remember { mutableStateOf(0) }
-
+    //var view = PlacarViewModel()
     Column(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
@@ -60,12 +65,13 @@ fun PingPongScoreBoard(){
                     fontSize = 25.sp
                 )
                 Text(
-                    text = pontosA.toString(),
+                    //text = pontosA.toString(),
+                     text = viewM.pontosA.toString(),
                     fontSize = 40.sp
                 )
                 Button(
                      onClick = {
-                         pontosA++
+                         viewM.addPontoA()
                      }
                 ) {
                     Text(
@@ -85,12 +91,12 @@ fun PingPongScoreBoard(){
                     fontSize = 25.sp
                 )
                 Text(
-                    text = pontosB.toString(),
+                    text = viewM.pontosB.toString(),
                     fontSize = 40.sp
                 )
                 Button(
                     onClick = {
-                        pontosB++
+                        viewM.addPontoB()
                     }
                 ) {
                     Text(
@@ -108,7 +114,7 @@ fun PingPongScoreBoard(){
 
         Button(
             onClick = {
-                pontosA =0
+                viewM.reiniciarPartida()
                 pontosB =0
             }
         ) {
@@ -126,5 +132,7 @@ fun PingPongScoreBoard(){
 @Preview(showBackground = true)
 @Composable
 fun PingPongScoreBoardPreview() {
-    PingPongScoreBoard()
+    PingPongScoreBoard(
+        viewM = PlacarViewModel()
+    )
 }
