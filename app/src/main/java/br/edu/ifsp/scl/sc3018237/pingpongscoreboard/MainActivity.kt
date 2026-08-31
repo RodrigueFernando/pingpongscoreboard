@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import br.edu.ifsp.scl.sc3018237.pingpongscoreboard.ui.theme.PingPongScoreBoardTheme
 import androidx.lifecycle.viewmodel.compose.viewModel
+import br.edu.ifsp.scl.sc3018237.pingpongscoreboard.viewModel.PlacarSavedStateHandleViewModel
 import br.edu.ifsp.scl.sc3018237.pingpongscoreboard.viewModel.PlacarStateFlowViewModel
 import br.edu.ifsp.scl.sc3018237.pingpongscoreboard.viewModel.PlacarViewModel
 
@@ -54,10 +55,14 @@ fun PingPongScoreBoard(){
     //val viewM: PlacarViewModel = viewModel()
     // var pontosA by remember { mutableIntStateOf(0) }
     //var pontosB by remember { mutableStateOf(0) }
-
+  /*
     val viewStateFlow : PlacarStateFlowViewModel =viewModel()
     val pontosAflow by viewStateFlow.pontosA.collectAsState()
     val pontosBflow by viewStateFlow.pontosB.collectAsState()
+
+  */
+
+    val viewSaveState: PlacarSavedStateHandleViewModel = viewModel()
 
     Column(
         modifier = Modifier.fillMaxSize(),
@@ -76,13 +81,15 @@ fun PingPongScoreBoard(){
                 Text(
                     //text = pontosA.toString(),
                     //text = viewM.pontosA.toString(),
-                    text =  pontosAflow.toString(),
+                   // text =  pontosAflow.toString(),
+                    viewSaveState.pontosA.toString(),
                     fontSize = 40.sp
                 )
                 Button(
                      onClick = {
                          //viewM.addPontoA()
-                         viewStateFlow.addPontoA()
+                         //viewStateFlow.addPontoA()
+                         viewSaveState.addPontosA()
                      }
                 ) {
                     Text(
@@ -103,13 +110,14 @@ fun PingPongScoreBoard(){
                 )
                 Text(
                     //text = viewM.pontosB.toString(),
-                    text = pontosBflow.toString(),
+                   // text = pontosBflow.toString(),
+                    viewSaveState.pontosB.toString(),
                     fontSize = 40.sp
                 )
                 Button(
                     onClick = {
                        // viewM.addPontoB()
-                        viewStateFlow.addPontoB()
+                        viewSaveState.addPontosB()
                     }
                 ) {
                     Text(
@@ -128,7 +136,8 @@ fun PingPongScoreBoard(){
         Button(
             onClick = {
                 //viewM.reiniciarPartida()
-                viewStateFlow.reiniciarPartida()
+                //viewStateFlow.reiniciarPartida()
+                viewSaveState.reinicarPartida()
 
             }
         ) {
